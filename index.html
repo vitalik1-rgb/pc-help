@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Помощь с ПК и играми на удалёнке | AnyDesk | Краснодар</title>
+    <style>
+        :root {
+            --bg: #070b16;
+            --card: rgba(20, 30, 50, 0.72);
+            --border: rgba(148, 163, 184, 0.16);
+            --text: #e8eef7;
+            --muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-2: #a78bfa;
+            --green: #34d399;
+            --yellow: #fbbf24;
+            --gold: #fcd34d;
+            --red: #f87171;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+        html { scroll-behavior: smooth; }
+        body {
+            background: radial-gradient(circle at 12% -5%, #1e3a8a55 0%, transparent 42%), radial-gradient(circle at 88% 8%, #7c3aed55 0%, transparent 42%), radial-gradient(circle at 50% 100%, #0ea5e933 0%, transparent 50%), var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 20px 16px 48px;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            position: relative;
+        }
+        .snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+        .snowflake {
+            position: absolute; top: -10px; color: #fff; opacity: 0.7;
+            font-size: 12px; animation: fall linear infinite; will-change: transform;
+        }
+        @keyframes fall {
+            0%   { transform: translateY(-10px) rotate(0deg); opacity: 0; }
+            10%  { opacity: 0.8; }
+            100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+        }
+        .container { max-width: 780px; margin: 0 auto; position: relative; z-index: 1; }
+        .garland { display: flex; justify-content: center; gap: 10px; margin-bottom: 18px; padding-top: 6px; }
+        .bulb { width: 12px; height: 12px; border-radius: 50%; animation: blink 1.6s infinite ease-in-out; box-shadow: 0 0 12px currentColor; }
+        .bulb:nth-child(1) { color: #f87171; background: #f87171; animation-delay: 0s; }
+        .bulb:nth-child(2) { color: #fbbf24; background: #fbbf24; animation-delay: 0.2s; }
+        .bulb:nth-child(3) { color: #34d399; background: #34d399; animation-delay: 0.4s; }
+        .bulb:nth-child(4) { color: #38bdf8; background: #38bdf8; animation-delay: 0.6s; }
+        .bulb:nth-child(5) { color: #a78bfa; background: #a78bfa; animation-delay: 0.8s; }
+        .bulb:nth-child(6) { color: #f472b6; background: #f472b6; animation-delay: 1.0s; }
+        .bulb:nth-child(7) { color: #fbbf24; background: #fbbf24; animation-delay: 1.2s; }
+        @keyframes blink {
+            0%, 100% { opacity: 0.35; transform: scale(0.85); }
+            50%      { opacity: 1; transform: scale(1.15); }
+        }
+        .hero { text-align: center; padding: 10px 8px 8px; }
+        .badge-city {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: rgba(252, 211, 77, 0.1); border: 1px solid rgba(252, 211, 77, 0.35);
+            color: var(--gold); font-size: 0.78rem; font-weight: 600;
+            padding: 5px 14px; border-radius: 999px; letter-spacing: 0.3px; margin-bottom: 16px;
+        }
+        .hero h1 {
+            font-size: clamp(1.9rem, 6vw, 2.7rem);
+            font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 14px;
+        }
+        .hero h1 .grad {
+            background: linear-gradient(135deg, #38bdf8 0%, #a78bfa 50%, #f472b6 100%);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+        .hero p { color: var(--muted); font-size: 1rem; max-width: 540px; margin: 0 auto; }
+        .hero .callout {
+            display: inline-block; margin-top: 16px;
+            background: rgba(52, 211, 153, 0.1); border: 1px solid rgba(52, 211, 153, 0.35);
+            color: var(--green); font-size: 0.88rem; font-weight: 600;
+            padding: 9px 18px; border-radius: 12px;
+        }
+        h2 {
+            font-size: 1.15rem; font-weight: 700; margin: 36px 0 14px;
+            display: flex; align-items: center; gap: 10px; letter-spacing: -0.01em;
+        }
+        h2 .ic {
+            width: 30px; height: 30px; border-radius: 9px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 0.95rem; flex-shrink: 0; box-shadow: 0 4px 14px rgba(56,189,248,0.25);
+        }
+        .card {
+            background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+            padding: 22px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        .official-link {
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            background: linear-gradient(135deg, #0ea5e9, #6366f1, #a855f7);
+            background-size: 200% 200%; animation: shine 5s ease infinite;
+            color: #fff; text-align: center; padding: 17px; border-radius: 14px;
+            text-decoration: none; font-weight: 700; font-size: 1.05rem; margin: 14px 0 10px;
+            box-shadow: 0 10px 28px rgba(99, 102, 241, 0.4); transition: transform 0.15s ease;
+        }
+        .official-link:active { transform: scale(0.98); }
+        @keyframes shine {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .steps { display: flex; flex-direction: column; gap: 20px; }
+        .step { display: flex; gap: 14px; align-items: flex-start; }
+        .step-num {
+            background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35);
+            color: var(--accent); font-weight: 800; width: 34px; height: 34px;
+            border-radius: 10px; display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0; font-size: 0.95rem;
+        }
+        .step-title { font-weight: 700; font-size: 1rem; margin-bottom: 3px; color: #f1f5f9; }
+        .step-desc { font-size: 0.93rem; color: #cbd5e1; }
+        .step-desc code {
+            background: rgba(56, 189, 248, 0.12); color: var(--accent);
+            padding: 2px 7px; border-radius: 6px; font-size: 0.88rem;
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+        }
+        .hint {
+            background: rgba(251, 191, 36, 0.08); border: 1px solid rgba(251, 191, 36, 0.28);
+            border-radius: 12px; padding: 11px 13px; font-size: 0.84rem;
+            color: #fcd34d; margin-top: 10px; line-height: 1.5;
+        }
+        .example-badge {
+            display: inline-block; background: rgba(251, 191, 36, 0.16); color: var(--yellow);
+            font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 6px;
+            margin-left: 4px; vertical-align: middle; letter-spacing: 0.4px;
+        }
+        .price-row {
+            display: flex; justify-content: space-between; align-items: center; gap: 12px;
+            padding: 13px 0; border-bottom: 1px solid rgba(148, 163, 184, 0.1); font-size: 0.96rem;
+        }
+        .price-row:last-child { border-bottom: none; }
+        .price-name { color: #e2e8f0; }
+        .price-value {
+            font-weight: 700; color: var(--accent); font-size: 1.05rem; white-space: nowrap;
+            background: rgba(56, 189, 248, 0.1); padding: 3px 12px; border-radius: 8px;
+        }
+        .price-free { color: var(--green); background: rgba(52, 211, 153, 0.12); }
+        
+        .payment-warning {
+            margin-top: 18px;
+            background: rgba(248, 113, 113, 0.08);
+            border: 1px solid rgba(248, 113, 113, 0.35);
+            border-radius: 14px;
+            padding: 16px;
+            color: #fca5a5;
+            font-size: 0.9rem;
+        }
+        .payment-warning strong { color: var(--red); font-weight: 800; }
+        .payment-warning .guarantee {
+            display: block; margin-top: 8px; color: var(--green); font-weight: 700;
+        }
+
+        .other-problem {
+            margin-top: 18px;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(167, 139, 250, 0.1));
+            border: 1px dashed rgba(56, 189, 248, 0.5);
+            border-radius: 14px;
+            padding: 16px;
+            text-align: center;
+        }
+        .other-problem .title { font-weight: 700; font-size: 1rem; color: #fff; margin-bottom: 6px; }
+        .other-problem .desc { font-size: 0.88rem; color: #cbd5e1; margin-bottom: 12px; }
+        .other-problem .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            color: #fff; padding: 10px 20px; border-radius: 10px;
+            text-decoration: none; font-weight: 700; font-size: 0.95rem;
+            box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+            transition: transform 0.15s ease;
+        }
+        .other-problem .btn:active { transform: scale(0.96); }
+
+        .faq-item { border-bottom: 1px solid rgba(148, 163, 184, 0.1); }
+        .faq-item:last-child { border-bottom: none; }
+        .faq-q {
+            display: flex; justify-content: space-between; align-items: center; gap: 12px;
+            padding: 14px 0; cursor: pointer; font-weight: 600; font-size: 0.96rem;
+            color: #f1f5f9; user-select: none;
+        }
+        .faq-q .arrow { color: var(--accent); font-size: 1.1rem; transition: transform 0.2s ease; flex-shrink: 0; }
+        .faq-item.open .faq-q .arrow { transform: rotate(180deg); }
+        .faq-a {
+            max-height: 0; overflow: hidden; transition: max-height 0.3s ease;
+            font-size: 0.9rem; color: #cbd5e1; line-height: 1.6;
+        }
+        .faq-item.open .faq-a { max-height: 400px; padding-bottom: 14px; }
+        .contact-info {
+            background: rgba(10, 16, 30, 0.6); border: 1px solid var(--border);
+            border-radius: 16px; padding: 18px; text-align: center; margin-top: 14px;
+        }
+        .contact-info .phone {
+            font-weight: 800; font-size: 1.4rem; letter-spacing: 1px; margin: 4px 0;
+            background: linear-gradient(135deg, #38bdf8, #a78bfa, #f472b6);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+        .btn {
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            text-align: center; padding: 16px; border-radius: 14px; text-decoration: none;
+            font-weight: 700; font-size: 1rem; margin-top: 10px; transition: transform 0.15s ease;
+        }
+        .btn:active { transform: scale(0.98); }
+        .btn-wa { background: linear-gradient(135deg, #22c55e, #16a34a); color: #fff; box-shadow: 0 8px 24px rgba(34, 197, 94, 0.3); }
+        .btn-max { background: linear-gradient(135deg, #818cf8, #6366f1); color: #fff; box-shadow: 0 8px 24px rgba(99, 102, 241, 0.3); }
+        .footer { margin-top: 40px; text-align: center; color: #64748b; font-size: 0.82rem; line-height: 1.6; }
+        .footer .ny { display: block; margin-bottom: 6px; font-size: 0.95rem; color: var(--gold); font-weight: 700; }
+        .divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(252,211,77,0.4), transparent); margin: 36px 0 0; }
+    </style>
+</head>
+<body>
+
+<div class="snow" id="snow"></div>
+
+<div class="container">
+    <div class="garland">
+        <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+        <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+        <div class="bulb"></div>
+    </div>
+
+    <div class="hero">
+        <div class="badge-city">🎄 Краснодар · удалённо по всей России</div>
+        <h1>Помощь с ПК и <span class="grad">играми</span> ❄️</h1>
+        <p>Настрою, починю, ускорю, поставлю моды — даже под бой курантов. Через официальный AnyDesk: безопасно, с шифрованием и полным контролем с вашей стороны.</p>
+        <div class="callout">💬 Не стесняйтесь — спрашивайте что угодно, отвечу на любой вопрос</div>
+  </div>    <h2><span class="ic">📥</span> Шаг 1 — Скачайте AnyDesk</h2>
+    <div class="card">
+        <p style="font-size:0.94rem; color:#cbd5e1;">Нажмите кнопку ниже — откроется официальный сайт. Скачивайте программу <strong>только оттуда</strong>, это безопасно.</p>
+        <a href="https://anydesk.com/ru/downloads/thanks" target="_blank" class="official-link">⬇️ Скачать AnyDesk с официального сайта</a>
+        <div class="hint">⚠️ Если браузер спросит «Разрешить скачивание?» — нажмите «Да» / «Разрешить».</div>
+    </div>
+
+    <h2><span class="ic">⚙️</span> Шаг 2 — Установите и запустите</h2>
+    <div class="card">
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <div>
+                    <div class="step-title">Откройте скачанный файл</div>
+                    <div class="step-desc">Он лежит в папке «Загрузки» (или внизу браузера). Нажмите на него <strong>двойным кликом</strong>. Если выскочит предупреждение Windows — нажмите «Запустить всё равно».</div>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <div>
+                    <div class="step-title">Установите программу</div>
+                    <div class="step-desc">В окне установщика нажмите кнопку <code>Install AnyDesk</code> (Установить). Дождитесь окончания — обычно это 10–20 секунд.</div>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <div>
+                    <div class="step-title">Программа откроется сама</div>
+                    <div class="step-desc">Если не открылась — найдите на рабочем столе значок <strong>AnyDesk</strong> (красный ромбик) и запустите его двойным кликом.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h2><span class="ic">🔗</span> Шаг 3 — Сообщите мне ваш ID</h2>
+    <div class="card">
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">4</div>
+                <div>
+                    <div class="step-title">Найдите свой адрес (ID)</div>
+                    <div class="step-desc">
+                        В окне AnyDesk будет надпись <strong>«Ваш адрес»</strong> или <strong>«This Desk»</strong> и номер. Это и есть ваш ID.
+                        <div class="hint" style="margin-top:10px;">
+                            📌 Например, номер может выглядеть так: <code>123 456 789</code> <span class="example-badge">ЭТО ПРИМЕР</span><br>
+                            <span style="display:block; margin-top:5px;">У вас будет <strong>свой, другой номер</strong> — ищите его в окне программы.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">5</div>
+                <div>
+                    <div class="step-title">Отправьте ID мне</div>
+                    <div class="step-desc">Скопируйте <strong>свой</strong> номер (не из примера!) и пришлите мне в WhatsApp или MAX — кнопки ниже.</div>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">6</div>
+                <div>
+                    <div class="step-title">Разрешите подключение</div>
+                    <div class="step-desc">У вас на экране появится окошко с запросом. Нажмите <strong>«Принять»</strong> (Accept). Всё, я подключился и работаю.</div>
+                    <div class="hint">🔒 Во время сеанса вы видите всё, что я делаю. В любой момент можно нажать «Отключить».</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2><span class="ic">❓</span> Частые вопросы — отвечаю сразу</h2>
+    <div class="card">
+        <div class="faq-item">
+            <div class="faq-q">Это безопасно? Вы увидите мои файлы? <span class="arrow">▾</span></div>
+            <div class="faq-a">Да, безопасно. AnyDesk шифрует соединение. Вы видите всё, что я делаю на экране, и в любой момент можете отключить доступ кнопкой. Я не трогаю личные файлы без вашего разрешения.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">Как происходит оплата? <span class="arrow">▾</span></div>
+            <div class="faq-a">Оплата <strong>50/50</strong>: половину вы переводите перед началом работы, вторую — после того, как проверите результат. <strong>В долг не даю</strong>. Если проблему решить не удалось — честно отдам все деньги до копейки.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">А если я не разбираюсь в компьютере? <span class="arrow">▾</span></div>
+            <div class="faq-a">Это нормально — для этого я и здесь. Инструкция выше написана простыми словами. Если что-то непонятно на любом шаге — просто напишите мне, объясню и подскажу. Спрашивать не стыдно!</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">Сколько ждать после заявки? <span class="arrow">▾</span></div>
+            <div class="faq-a">Обычно отвечаю в течение 15–30 минут в рабочее время. Если пишете ночью — отвечу утром. Срочные вопросы стараюсь решать сразу.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">А если проблема не решится? <span class="arrow">▾</span></div>
+            <div class="faq-a">Если проблему решить не удалось — <strong>честно отдам все деньги до копейки</strong>. Диагностика и консультация всегда бесплатны.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">Вы работаете только по Краснодару? <span class="arrow">▾</span></div>
+            <div class="faq-a">Нет, удалённо работаю по всей России — главное, чтобы был интернет. Краснодар указан, потому что я здесь нахожусь.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">У меня Mac / ноутбук / старый ПК — поможете? <span class="arrow">▾</span></div>
+            <div class="faq-a">Да, AnyDesk работает на Windows, Mac и Linux. Напишите, какая у вас система — подскажу, какую версию скачать.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">Остались вопросы? <span class="arrow">▾</span></div>
+            <div class="faq-a">Просто напишите мне в WhatsApp или MAX — отвечу на любой вопрос, даже если он кажется «глупым». Лучше спросить, чем мучиться. 😊</div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2><span class="ic">🎁</span> Услуги и цены</h2>
+    <div class="card">
+        <div class="price-row"><span class="price-name">Консультация / диагностика</span><span class="price-value price-free">бесплатно</span></div>
+        <div class="price-row"><span class="price-name">Установка AnyDesk + настройка</span><span class="price-value price-free">бесплатно</span></div>
+        
+        <!-- НОВЫЙ БЛОК: ИГРЫ -->
+        <div style="margin-top: 15px; margin-bottom: 5px; font-weight: 700; color: var(--accent); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px;">🎮 Для игр</div>
+        <div class="price-row"><span class="price-name">Установка Minecraft (безопасная сборка)</span><span class="price-value">500 ₽</span></div>
+        <div class="price-row"><span class="price-name">Установка модов, шейдеров, текстур</span><span class="price-value">800 ₽</span></div>
+        <div class="price-row"><span class="price-name">Установка лаунчеров (Steam, Minecraft)</span><span class="price-value">500 ₽</span></div>
+        <div class="price-row"><span class="price-name">Настройка графики и FPS в играх</span><span class="price-value">600 ₽</span></div>
+
+        <!-- СТАРЫЙ БЛОК: ПК -->
+        <div style="margin-top: 15px; margin-bottom: 5px; font-weight: 700; color: var(--accent); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px;">💻 Для компьютера</div>
+        <div class="price-row"><span class="price-name">Чистка от мусора и ускорение</span><span class="price-value">1 000 ₽</span></div>
+        <div class="price-row"><span class="price-name">Установка Windows / драйверов</span><span class="price-value">1 500 ₽</span></div>
+        <div class="price-row"><span class="price-name">Удаление вирусов / баннеров</span><span class="price-value">1 200 ₽</span></div>
+        <div class="price-row"><span class="price-name">Настройка принтера / сети</span><span class="price-value">800 ₽</span></div>
+
+        <!-- БЛОК ПРО ОПЛАТУ -->
+        <div class="payment-warning">
+            ⚠️ <strong>Внимание:</strong> В долг не даю.<br>
+            Оплата <strong>50/50</strong> — половина до начала работы, половина после проверки результата.
+            <span class="guarantee">✅ Если проблема не уйдёт — честно отдам все деньги до копейки!</span>
+        </div>
+
+        <!-- БЛОК: ДРУГАЯ ПРОБЛЕМА -->
+        <div class="other-problem">
+            <div class="title">🤔 Не нашли свою проблему?</div>
+            <div class="desc">Не беда! Напишите мне, опишите ситуацию — я подскажу, смогу ли помочь, и назову цену. Это <strong>бесплатно</strong>.</div>
+            <a href="https://wa.me/79298350806" class="btn" target="_blank">💬 Написать мне</a>
+        </div>
+    </div>
+
+    <h2><span class="ic">📞</span> Связаться со мной</h2>
+    <div class="contact-info">
+        <div style="color:#94a3b8; font-size:0.82rem;">Телефон · Краснодар</div>
+        <div class="phone">+7 929 835-08-06</div>
+        <div style="color:#94a3b8; font-size:0.78rem;">Ищите в MAX или WhatsApp по этому номеру</div>
+    </div>
+    <a href="https://wa.me/79298350806" class="btn btn-wa" target="_blank">💬 Написать в WhatsApp</a>
+    <a href="https://max.ru/79298350806" class="btn btn-max" target="_blank">💬 Написать в MAX</a>
+    <div class="hint" style="margin-top:12px;">💬 Есть вопрос? Пишите смело — отвечу на любой, даже самый простой. Если кнопка MAX не открывается — найдите мой номер <strong>+7 929 835-08-06</strong> в приложении MAX вручную.</div>
+
+    <div class="footer">
+        <span class="ny">🎄 С наступающим Новым годом! 🎅</span>
+        Работаю честно. Оплата после результата.<br>
+        AnyDesk — безопасный доступ с шифрованием.
+    </div>
+</div>
+
+<script>
+    // Снегопад
+    (function () {
+        const snowContainer = document.getElementById('snow');
+        const flakes = ['❄', '❅', '❆', '•', '*'];
+        const count = window.innerWidth < 600 ? 28 : 45;
+        for (let i = 0; i < count; i++) {
+            const flake = document.createElement('span');
+            flake.className = 'snowflake';
+            flake.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+            flake.style.left = Math.random() * 100 + 'vw';
+            flake.style.fontSize = (Math.random() * 14 + 8) + 'px';
+            flake.style.animationDuration = (Math.random() * 8 + 6) + 's';
+            flake.style.animationDelay = (Math.random() * 8) + 's';
+            flake.style.opacity = Math.random() * 0.5 + 0.3;
+            snowContainer.appendChild(flake);
+        }
+    })();
+
+    // Аккордеон FAQ
+    document.querySelectorAll('.faq-q').forEach(q => {
+        q.addEventListener('click', () => {
+            const item = q.parentElement;
+            item.classList.toggle('open');
+        });
+    });
+</script>
+</body>
+                          </html>
